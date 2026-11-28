@@ -953,6 +953,14 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     public void handleOnResume() {
         initAccessibilityVariables();
         mFutureBgColor = 0;
+        { // EXPRESSIVE_COLOURS
+            final android.content.Context tc = getContext();
+            mBgColor = com.google.android.material.color.MaterialColors.getColor(tc, android.R.attr.colorBackground, mBgColor);
+            mLaneColor = com.google.android.material.color.MaterialColors.getColor(tc, com.google.android.material.R.attr.colorSurfaceContainer, mLaneColor);
+            final int pc = com.google.android.material.color.MaterialColors.getColor(tc, com.google.android.material.R.attr.colorPrimaryContainer, mTodayLaneColor);
+            mTodayLaneColor = androidx.core.graphics.ColorUtils.blendARGB(mLaneColor, pc, 0.55f);
+            mWeek_todayColor = com.google.android.material.color.MaterialColors.getColor(getContext(), com.google.android.material.R.attr.colorOnPrimary, mWeek_todayColor);
+        }
         mIs24HourFormat = DateFormat.is24HourFormat(mContext);
         mHourStrs = mIs24HourFormat ? CalendarData.s24Hours : CalendarData.s12Hours;
         mFirstDayOfWeek = Utils.getFirstDayOfWeek(mContext);
@@ -2327,7 +2335,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     }
 
     private void drawAllDayHighlights(Rect r, Canvas canvas, Paint p) {
-        if (mFutureBgColor != 0) {
+        if (true) { // header backing is always painted
             // First, color the labels area light gray
             r.top = 0;
             r.bottom = DAY_HEADER_HEIGHT;
@@ -2573,11 +2581,21 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             if (LunarUtils.showLunar(mContext)) {
                 y = DAY_HEADER_HEIGHT - DAY_HEADER_BOTTOM_MARGIN - DATE_HEADER_FONT_SIZE - 2;
             } else {
-                y = DAY_HEADER_HEIGHT - DAY_HEADER_BOTTOM_MARGIN;
+                y = DAY_HEADER_HEIGHT - 9 * getResources().getDisplayMetrics().density;
             }
-            // Draw day of the month
-            x = computeDayLeftPosition(day) + DAY_HEADER_RIGHT_MARGIN;
-            p.setTextAlign(Align.LEFT);
+            // Centre the labels in the column, with a filled pill behind today
+            final int colL = computeDayLeftPosition(day), colR = computeDayLeftPosition(day + 1);
+            x = (colL + colR) / 2;
+            if (day == todayIndex) {
+                final float dd = getResources().getDisplayMetrics().density;
+                final float top = Math.max(2 * dd,
+                        y - DATE_HEADER_FONT_SIZE - DAY_HEADER_FONT_SIZE * 0.75f - 7 * dd);
+                p.setStyle(Paint.Style.FILL);
+                p.setColor(com.google.android.material.color.MaterialColors.getColor(
+                        getContext(), androidx.appcompat.R.attr.colorPrimary, 0xFFADC6FF));
+                canvas.drawRoundRect(colL + 3 * dd, top, colR - 3 * dd, y + 7 * dd, 16 * dd, 16 * dd, p);
+            }
+            p.setTextAlign(Align.CENTER);
             p.setTextSize(DATE_HEADER_FONT_SIZE);
 
             p.setTypeface(todayIndex == day ? mBold : Typeface.DEFAULT);
@@ -3528,6 +3546,12 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         setSelectedEvent(startEvent);
     }
 
+
+    private int expressiveTonal(int c) {
+        if (androidx.core.graphics.ColorUtils.calculateLuminance(mBgColor) > 0.5) return c;
+        return androidx.core.graphics.ColorUtils.blendARGB(c | 0xFF000000, mBgColor, 0.42f);
+    }
+
     private void drawEventRect(Event event, Canvas canvas, Paint p, int visibleLeft, int visibleTop,
             int visibleRight, int visibleBot) {
         // Draw the Event Rect
@@ -3572,7 +3596,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         r.left += floorHalfStroke;
         r.right -= ceilHalfStroke;
         p.setStrokeWidth(EVENT_RECT_STROKE_WIDTH);
-        p.setColor(color);
+        p.setColor(expressiveTonal(color));
         int alpha = p.getAlpha();
         p.setAlpha(mEventsAlpha);
 
@@ -3610,7 +3634,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             }
 
             if (paintIt) {
-                p.setColor(color);
+                p.setColor(expressiveTonal(color));
                 drawRounded(canvas, r, 8, 1, p);
             }
             p.setAntiAlias(true);
@@ -3621,7 +3645,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         // r.left = (int) event.left + CALENDAR_COLOR_SQUARE_H_OFFSET;
         // r.bottom = r.top + CALENDAR_COLOR_SQUARE_SIZE + 1;
         // r.right = r.left + CALENDAR_COLOR_SQUARE_SIZE + 1;
-        // p.setColor(0xFFFFFFFF);
+        // p.setColor(expressiveTonal(0xFFFFFFFF));
         // canvas.drawRect(r, p);
 
         // Draw cal color
@@ -3629,7 +3653,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         // r.left++;
         // r.bottom--;
         // r.right--;
-        // p.setColor(event.color);
+        // p.setColor(expressiveTonal(event.color));
         // canvas.drawRect(r, p);
     }
 
@@ -5171,7 +5195,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         final boolean aa = p.isAntiAlias();
         p.setStyle(Paint.Style.FILL);
         p.setAntiAlias(true);
-        p.setColor(mWeek_todayColor);
+        p.setColor(com.google.android.material.color.MaterialColors.getColor(getContext(), androidx.appcompat.R.attr.colorPrimary, 0xFFADC6FF)); // NOW_LINE_PRIMARY
         mRoundF.set(r.left, y - 1.5f * d, r.right, y + 1.5f * d);
         canvas.drawRoundRect(mRoundF, 1.5f * d, 1.5f * d, p);
         canvas.drawCircle(r.left + 4 * d, y, 5 * d, p);
