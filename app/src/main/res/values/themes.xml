@@ -3,10 +3,28 @@
 <resources>
 
     <!-- Base application theme. -->
-    <style name="BaseTheme" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="colorPrimary">@color/colorAccent</item>
-        <item name="colorSecondaryContainer">@color/colorSecondaryContainer</item>
+    <style name="BaseTheme" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="fontFamily">@font/google_sans</item>
+        <item name="colorPrimary">@color/etar_primary</item>
+        <item name="colorOnPrimary">@color/etar_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/etar_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/etar_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/etar_secondary</item>
+        <item name="colorSecondaryContainer">@color/etar_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/etar_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/etar_tertiary</item>
+        <item name="colorTertiaryContainer">@color/etar_tertiaryContainer</item>
+        <item name="colorSurface">@color/etar_surface</item>
+        <item name="colorSurfaceContainerLow">@color/etar_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/etar_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/etar_surfaceContainerHigh</item>
+        <item name="colorSurfaceVariant">@color/etar_surfaceVariant</item>
+        <item name="colorOnSurface">@color/etar_onSurface</item>
+        <item name="colorOnSurfaceVariant">@color/etar_onSurfaceVariant</item>
+        <item name="colorOutline">@color/etar_outline</item>
+        <item name="colorOutlineVariant">@color/etar_outlineVariant</item>
+        <item name="colorAccent">@color/etar_primary</item>
         <item name="android:statusBarColor">?android:colorBackground</item>
         <item name="android:navigationBarColor">?android:colorBackground</item>
     </style>
@@ -16,16 +34,39 @@
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <style name="CalendarAppThemeLightTeal" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="CalendarAppThemeLightTeal" parent="Theme.Material3Expressive.Light.NoActionBar">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="fontFamily">@font/google_sans</item>
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="android:itemBackground">@android:color/white</item>
         <item name="autoCompleteTextViewStyle">@style/actionbar_cursor</item>
         <item name="calendarSpinnerDisabledTextColor">@color/calendar_item_disabled</item>
+            <item name="colorPrimary">@color/teal_l_primary</item>
+        <item name="colorOnPrimary">@color/teal_l_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/teal_l_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/teal_l_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/teal_l_secondary</item>
+        <item name="colorSecondaryContainer">@color/teal_l_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/teal_l_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/teal_l_tertiary</item>
+        <item name="colorTertiaryContainer">@color/teal_l_tertiaryContainer</item>
+        <item name="colorSurface">@color/teal_l_surface</item>
+        <item name="colorSurfaceContainerLow">@color/teal_l_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/teal_l_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/teal_l_surfaceContainerHigh</item>
+        <item name="colorSurfaceVariant">@color/teal_l_surfaceVariant</item>
+        <item name="colorOnSurface">@color/teal_l_onSurface</item>
+        <item name="colorOnSurfaceVariant">@color/teal_l_onSurfaceVariant</item>
+        <item name="colorOutline">@color/teal_l_outline</item>
+        <item name="colorOutlineVariant">@color/teal_l_outlineVariant</item>
+        <!-- m3 teal palette -->
     </style>
 
-    <style name="CalendarAppThemeDarkTeal" parent="Theme.AppCompat.NoActionBar">
+    <style name="CalendarAppThemeDarkTeal" parent="Theme.Material3Expressive.Dark.NoActionBar">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="fontFamily">@font/google_sans</item>
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
@@ -33,15 +74,55 @@
         <item name="actionBarPopupTheme">@style/ThemeOverlay.AppCompat.Dark</item>
         <item name="android:itemBackground">@color/bg_dark</item>
         <item name="calendarSpinnerDisabledTextColor">@color/calendar_item_disabled_dark</item>
+            <item name="colorPrimary">@color/teal_d_primary</item>
+        <item name="colorOnPrimary">@color/teal_d_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/teal_d_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/teal_d_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/teal_d_secondary</item>
+        <item name="colorSecondaryContainer">@color/teal_d_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/teal_d_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/teal_d_tertiary</item>
+        <item name="colorTertiaryContainer">@color/teal_d_tertiaryContainer</item>
+        <item name="colorSurface">@color/teal_d_surface</item>
+        <item name="colorSurfaceContainerLow">@color/teal_d_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/teal_d_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/teal_d_surfaceContainerHigh</item>
+        <item name="colorSurfaceVariant">@color/teal_d_surfaceVariant</item>
+        <item name="colorOnSurface">@color/teal_d_onSurface</item>
+        <item name="colorOnSurfaceVariant">@color/teal_d_onSurfaceVariant</item>
+        <item name="colorOutline">@color/teal_d_outline</item>
+        <item name="colorOutlineVariant">@color/teal_d_outlineVariant</item>
+        <!-- m3 teal palette -->
     </style>
 
-    <style name="CalendarAppThemeBlackTeal" parent="Theme.AppCompat.NoActionBar">
+    <style name="CalendarAppThemeBlackTeal" parent="Theme.Material3Expressive.Dark.NoActionBar">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="fontFamily">@font/google_sans</item>
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/bg_black</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="android:windowBackground">@color/bg_black</item>
         <item name="android:itemBackground">@color/bg_black</item>
         <item name="calendarSpinnerDisabledTextColor">@color/calendar_item_disabled_black</item>
+            <item name="colorPrimary">@color/teal_d_primary</item>
+        <item name="colorOnPrimary">@color/teal_d_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/teal_d_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/teal_d_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/teal_d_secondary</item>
+        <item name="colorSecondaryContainer">@color/teal_d_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/teal_d_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/teal_d_tertiary</item>
+        <item name="colorTertiaryContainer">@color/teal_d_tertiaryContainer</item>
+        <item name="colorSurface">@color/teal_d_surface</item>
+        <item name="colorSurfaceContainerLow">@color/teal_d_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/teal_d_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/teal_d_surfaceContainerHigh</item>
+        <item name="colorSurfaceVariant">@color/teal_d_surfaceVariant</item>
+        <item name="colorOnSurface">@color/teal_d_onSurface</item>
+        <item name="colorOnSurfaceVariant">@color/teal_d_onSurfaceVariant</item>
+        <item name="colorOutline">@color/teal_d_outline</item>
+        <item name="colorOutlineVariant">@color/teal_d_outlineVariant</item>
+        <!-- m3 teal palette -->
     </style>
 
 </resources>

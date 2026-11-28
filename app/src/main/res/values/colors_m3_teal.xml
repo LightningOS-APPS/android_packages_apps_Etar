@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light -->
+    <color name="teal_l_primary">#006A60</color>
+    <color name="teal_l_onPrimary">#FFFFFF</color>
+    <color name="teal_l_primaryContainer">#74F8E5</color>
+    <color name="teal_l_onPrimaryContainer">#00201C</color>
+    <color name="teal_l_secondary">#4A635F</color>
+    <color name="teal_l_secondaryContainer">#CCE8E2</color>
+    <color name="teal_l_onSecondaryContainer">#05201C</color>
+    <color name="teal_l_tertiary">#456179</color>
+    <color name="teal_l_tertiaryContainer">#CCE5FF</color>
+    <color name="teal_l_surface">#F4FBF8</color>
+    <color name="teal_l_surfaceContainerLow">#EFF5F2</color>
+    <color name="teal_l_surfaceContainer">#E9EFEC</color>
+    <color name="teal_l_surfaceContainerHigh">#E3EAE7</color>
+    <color name="teal_l_surfaceVariant">#DAE5E1</color>
+    <color name="teal_l_onSurface">#171D1B</color>
+    <color name="teal_l_onSurfaceVariant">#3F4947</color>
+    <color name="teal_l_outline">#6F7977</color>
+    <color name="teal_l_outlineVariant">#BEC9C5</color>
+    <!-- Dark -->
+    <color name="teal_d_primary">#53DBC9</color>
+    <color name="teal_d_onPrimary">#003731</color>
+    <color name="teal_d_primaryContainer">#005048</color>
+    <color name="teal_d_onPrimaryContainer">#74F8E5</color>
+    <color name="teal_d_secondary">#B1CCC6</color>
+    <color name="teal_d_secondaryContainer">#334B47</color>
+    <color name="teal_d_onSecondaryContainer">#CCE8E2</color>
+    <color name="teal_d_tertiary">#ADCAE6</color>
+    <color name="teal_d_tertiaryContainer">#2D4960</color>
+    <color name="teal_d_surface">#0E1513</color>
+    <color name="teal_d_surfaceContainerLow">#171D1B</color>
+    <color name="teal_d_surfaceContainer">#1A2120</color>
+    <color name="teal_d_surfaceContainerHigh">#252B2A</color>
+    <color name="teal_d_surfaceVariant">#3F4947</color>
+    <color name="teal_d_onSurface">#DDE4E1</color>
+    <color name="teal_d_onSurfaceVariant">#BEC9C5</color>
+    <color name="teal_d_outline">#899390</color>
+    <color name="teal_d_outlineVariant">#3F4947</color>
+</resources>

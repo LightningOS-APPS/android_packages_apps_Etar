@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="etar_primary">@color/teal_l_primary</color>
+    <color name="etar_onPrimary">@color/teal_l_onPrimary</color>
+    <color name="etar_primaryContainer">@color/teal_l_primaryContainer</color>
+    <color name="etar_onPrimaryContainer">@color/teal_l_onPrimaryContainer</color>
+    <color name="etar_secondary">@color/teal_l_secondary</color>
+    <color name="etar_secondaryContainer">@color/teal_l_secondaryContainer</color>
+    <color name="etar_onSecondaryContainer">@color/teal_l_onSecondaryContainer</color>
+    <color name="etar_tertiary">@color/teal_l_tertiary</color>
+    <color name="etar_tertiaryContainer">@color/teal_l_tertiaryContainer</color>
+    <color name="etar_surface">@color/teal_l_surface</color>
+    <color name="etar_surfaceContainerLow">@color/teal_l_surfaceContainerLow</color>
+    <color name="etar_surfaceContainer">@color/teal_l_surfaceContainer</color>
+    <color name="etar_surfaceContainerHigh">@color/teal_l_surfaceContainerHigh</color>
+    <color name="etar_surfaceVariant">@color/teal_l_surfaceVariant</color>
+    <color name="etar_onSurface">@color/teal_l_onSurface</color>
+    <color name="etar_onSurfaceVariant">@color/teal_l_onSurfaceVariant</color>
+    <color name="etar_outline">@color/teal_l_outline</color>
+    <color name="etar_outlineVariant">@color/teal_l_outlineVariant</color>
+</resources>
