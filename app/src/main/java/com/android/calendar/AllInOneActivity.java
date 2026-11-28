@@ -1091,7 +1091,7 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
             case ViewType.AGENDA:
                 mNavigationView.getMenu().findItem(R.id.agenda_menu_item).setChecked(true);
                 syncBottomNav(R.id.agenda_menu_item);
-                frag = new AgendaFragment(timeMillis, false);
+                frag = new com.android.calendar.agenda.ExpressiveAgendaFragment(timeMillis);
                 if (mIsTabletConfig) {
                     mToolbar.setTitle(R.string.agenda_view);
                 }
