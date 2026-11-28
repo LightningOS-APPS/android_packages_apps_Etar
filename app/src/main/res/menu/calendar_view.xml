@@ -3,20 +3,24 @@
     <group android:checkableBehavior="single">
         <item
             android:id="@+id/day_menu_item"
+        android:visible="false"
             android:checked="true"
             android:icon="@drawable/outline_calendar_view_day"
             android:title="@string/day_view" />
         <item
             android:id="@+id/week_menu_item"
+        android:visible="false"
             android:icon="@drawable/outline_calendar_view_week"
             android:title="@string/week_view" />
         <item
             android:id="@+id/month_menu_item"
+        android:visible="false"
             android:icon="@drawable/outline_calendar_view_month"
             android:title="@string/month_view" />
 
         <item
             android:id="@+id/agenda_menu_item"
+        android:visible="false"
             android:icon="@drawable/outline_view_agenda"
             android:title="@string/agenda_view" />
 
