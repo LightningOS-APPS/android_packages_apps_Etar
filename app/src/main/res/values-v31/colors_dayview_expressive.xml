@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light -->
+    <color name="calendar_hour_background">@android:color/system_neutral1_10</color>
+    <color name="calendar_future_bg_color">@android:color/system_neutral1_50</color>
+    <color name="calendar_hour_label">@android:color/system_neutral2_500</color>
+    <color name="calendar_grid_line_inner_horizontal_color">@android:color/system_neutral2_100</color>
+    <color name="calendar_grid_line_inner_vertical_color">#00000000</color>
+    <color name="calendar_grid_area_selected">@android:color/system_accent1_100</color>
+    <color name="week_today">@android:color/system_accent1_600</color>
+    <!-- Dark -->
+    <color name="calendar_hour_background_dark">@android:color/system_neutral1_900</color>
+    <color name="calendar_future_bg_color_dark">@android:color/system_neutral1_800</color>
+    <color name="calendar_hour_label_dark">@android:color/system_neutral2_400</color>
+    <color name="calendar_grid_line_inner_horizontal_color_dark">@android:color/system_neutral2_800</color>
+    <color name="calendar_grid_line_inner_vertical_color_dark">#00000000</color>
+    <color name="calendar_grid_area_selected_dark">@android:color/system_accent1_700</color>
+    <color name="week_today_dark">@android:color/system_accent1_200</color>
+    <!-- Black -->
+    <color name="calendar_hour_background_black">@color/bg_black</color>
+    <color name="calendar_future_bg_color_black">@android:color/system_neutral1_900</color>
+    <color name="calendar_hour_label_black">@android:color/system_neutral2_400</color>
+    <color name="calendar_grid_line_inner_horizontal_color_black">@android:color/system_neutral2_900</color>
+    <color name="calendar_grid_line_inner_vertical_color_black">#00000000</color>
+    <color name="calendar_grid_area_selected_black">@android:color/system_accent1_700</color>
+    <color name="week_today_black">@android:color/system_accent1_200</color>
+</resources>

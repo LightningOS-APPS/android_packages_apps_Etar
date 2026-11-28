@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="calendar_lane_bg">#FFEFF1F5</color>
+    <color name="calendar_lane_bg_dark">#FF26282C</color>
+    <color name="calendar_lane_bg_black">#FF141414</color>
+    <color name="calendar_today_lane_bg">#FFDDE6FF</color>
+    <color name="calendar_today_lane_bg_dark">#FF2B3547</color>
+    <color name="calendar_today_lane_bg_black">#FF1C2433</color>
+</resources>

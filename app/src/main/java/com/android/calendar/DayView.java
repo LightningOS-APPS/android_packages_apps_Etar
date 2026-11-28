@@ -428,10 +428,10 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
     // smallest height to draw an event with
     private static float MIN_EVENT_HEIGHT = 24.0F; // in pixels
     private static int CALENDAR_COLOR_SQUARE_SIZE = 10;
-    private static int EVENT_RECT_TOP_MARGIN = 1;
+    private static int EVENT_RECT_TOP_MARGIN = 2;
     private static int EVENT_RECT_BOTTOM_MARGIN = 0;
-    private static int EVENT_RECT_LEFT_MARGIN = 1;
-    private static int EVENT_RECT_RIGHT_MARGIN = 0;
+    private static int EVENT_RECT_LEFT_MARGIN = 2;
+    private static int EVENT_RECT_RIGHT_MARGIN = 2;
     private static int EVENT_RECT_STROKE_WIDTH = 2;
     private static int STAGGERED_EVENT_SHADOW_WIDTH = 4;
     private static int EVENT_TEXT_TOP_MARGIN = 2;
@@ -836,6 +836,8 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         mCalendarGridAreaSelected = DynamicThemeKt.getColor(mContext, "calendar_grid_area_selected");
         mCalendarGridLineInnerHorizontalColor = DynamicThemeKt.getColor(mContext, "calendar_grid_line_inner_horizontal_color");
         mCalendarGridLineInnerVerticalColor = DynamicThemeKt.getColor(mContext, "calendar_grid_line_inner_vertical_color");
+        mLaneColor = DynamicThemeKt.getColor(mContext, "calendar_lane_bg");
+        mTodayLaneColor = DynamicThemeKt.getColor(mContext, "calendar_today_lane_bg");
         mPressedColor = DynamicThemeKt.getColor(mContext, "pressed");
         mClickedColor = DynamicThemeKt.getColor(mContext, "day_event_clicked_background_color");
         mEventTextColor = DynamicThemeKt.getColor(mContext, "calendar_event_text_color");
@@ -942,7 +944,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
 
     public void handleOnResume() {
         initAccessibilityVariables();
-        mFutureBgColor = mFutureBgColorRes;
+        mFutureBgColor = 0;
         mIs24HourFormat = DateFormat.is24HourFormat(mContext);
         mHourStrs = mIs24HourFormat ? CalendarData.s24Hours : CalendarData.s12Hours;
         mFirstDayOfWeek = Utils.getFirstDayOfWeek(mContext);
@@ -2429,8 +2431,8 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         r.top = top - CURRENT_TIME_LINE_TOP_OFFSET;
         r.bottom = r.top + mCurrentTimeLine.getIntrinsicHeight();
 
-        mCurrentTimeLine.setBounds(r);
-        mCurrentTimeLine.draw(canvas);
+        drawNowLine(canvas, r, p);
+        
         if (mAnimateToday) {
             mCurrentTimeAnimateLine.setBounds(r);
             mCurrentTimeAnimateLine.setAlpha(mAnimateTodayAlpha);
@@ -2442,7 +2444,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         Paint p = mPaint;
         Rect r = mRect;
 
-        if (mFutureBgColor != 0) {
+        if (true) { // lanes are always drawn
             drawBgColors(r, canvas, p);
         }
         drawGridBackground(r, canvas, p);
@@ -2489,7 +2491,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             r.top += HOUR_GAP;
             r.right -= DAY_GAP;
             p.setAntiAlias(false);
-            canvas.drawRect(r, p);
+            drawRounded(canvas, r, 12, 2, p);
 
             // Draw a "new event hint" on top of the highlight
             // For the week view, show a "+", for day view, show "+ New event"
@@ -2679,6 +2681,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         p.setStyle(Style.FILL);
         p.setAntiAlias(false);
         canvas.drawRect(r, p);
+        drawLanes(canvas, p);
 
         // Draw background for grid area
         if (mNumDays == 1 && todayIndex == 0) {
@@ -2692,7 +2695,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
                 r.top = lineY;
                 r.bottom = mViewStartY + mViewHeight;
                 p.setColor(mFutureBgColor);
-                canvas.drawRect(r, p);
+                drawRounded(canvas, r, 14, 2, p);
             }
         } else if (todayIndex >= 0 && todayIndex < mNumDays) {
             // Draw today with a white background for the time later than current time
@@ -2705,7 +2708,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
                 r.top = lineY;
                 r.bottom = mViewStartY + mViewHeight;
                 p.setColor(mFutureBgColor);
-                canvas.drawRect(r, p);
+                drawRounded(canvas, r, 14, 2, p);
             }
 
             // Paint Tomorrow and later days with future color
@@ -2715,7 +2718,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
                 r.top = mDestRect.top;
                 r.bottom = mDestRect.bottom;
                 p.setColor(mFutureBgColor);
-                canvas.drawRect(r, p);
+                drawRounded(canvas, r, 14, 2, p);
             }
         } else if (todayIndex < 0) {
             // Future
@@ -2724,7 +2727,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             r.top = mDestRect.top;
             r.bottom = mDestRect.bottom;
             p.setColor(mFutureBgColor);
-            canvas.drawRect(r, p);
+            drawRounded(canvas, r, 14, 2, p);
         }
         p.setAntiAlias(true);
     }
@@ -3564,12 +3567,12 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             canvas.save();
             if (canvas.clipRect(visibleLeft, visibleTop, visibleRight, visibleBot)) {
                 p.setShadowLayer(STAGGERED_EVENT_SHADOW_WIDTH, 0f, 0f, mStaggeredEventShadowColor);
-                canvas.drawRect(r, p);
+                drawRounded(canvas, r, 8, 1, p);
                 p.clearShadowLayer();
             }
             canvas.restore();
         } else {
-            canvas.drawRect(r, p);
+            drawRounded(canvas, r, 8, 1, p);
         }
 
         // Restore paint settings
@@ -3594,7 +3597,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
 
             if (paintIt) {
                 p.setColor(color);
-                canvas.drawRect(r, p);
+                drawRounded(canvas, r, 8, 1, p);
             }
             p.setAntiAlias(true);
         }
@@ -5135,5 +5138,49 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         f -= 0.5f; // center the values about 0.
         f *= 0.3f * Math.PI / 2.0f;
         return (float) Math.sin(f);
+    }
+    private final android.graphics.RectF mRoundF = new android.graphics.RectF();
+
+    private void drawRounded(Canvas canvas, Rect r, float radiusDp, float insetXDp, Paint p) {
+        final float d = getResources().getDisplayMetrics().density;
+        mRoundF.set(r.left + insetXDp * d, r.top, r.right - insetXDp * d, r.bottom);
+        final boolean aa = p.isAntiAlias();
+        p.setAntiAlias(true);
+        canvas.drawRoundRect(mRoundF, radiusDp * d, radiusDp * d, p);
+        p.setAntiAlias(aa);
+    }
+
+    private void drawNowLine(Canvas canvas, Rect r, Paint p) {
+        final float d = getResources().getDisplayMetrics().density;
+        final float y = (r.top + r.bottom) / 2f;
+        final Paint.Style style = p.getStyle();
+        final boolean aa = p.isAntiAlias();
+        p.setStyle(Paint.Style.FILL);
+        p.setAntiAlias(true);
+        p.setColor(mWeek_todayColor);
+        mRoundF.set(r.left, y - 1.5f * d, r.right, y + 1.5f * d);
+        canvas.drawRoundRect(mRoundF, 1.5f * d, 1.5f * d, p);
+        canvas.drawCircle(r.left + 4 * d, y, 5 * d, p);
+        p.setStyle(style);
+        p.setAntiAlias(aa);
+    }
+    private int mLaneColor;
+    private int mTodayLaneColor;
+    private final Rect mLaneRect = new Rect();
+
+    private void drawLanes(Canvas canvas, Paint p) {
+        final int todayIndex = mTodayJulianDay - mFirstJulianDay;
+        final int gridBottom = 24 * (mCellHeight + HOUR_GAP) + HOUR_GAP;
+        // page behind the lanes
+        mLaneRect.set(mHoursWidth, 0, mViewWidth, gridBottom);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(mBgColor);
+        canvas.drawRect(mLaneRect, p);
+        // one rounded lane per day; today tinted
+        for (int i = 0; i < mNumDays; i++) {
+            mLaneRect.set(computeDayLeftPosition(i), 0, computeDayLeftPosition(i + 1), gridBottom);
+            p.setColor(i == todayIndex && mNumDays > 1 ? mTodayLaneColor : mLaneColor);
+            drawRounded(canvas, mLaneRect, 16, 2, p);
+        }
     }
 }
