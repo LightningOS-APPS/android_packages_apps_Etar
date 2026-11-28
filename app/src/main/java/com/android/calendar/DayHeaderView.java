@@ -21,7 +21,6 @@ import android.view.Gravity;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -74,12 +73,10 @@ public class DayHeaderView extends LinearLayout {
         addView(top);
 
         // Row 2: day pills
-        final HorizontalScrollView scroll = new HorizontalScrollView(c);
-        scroll.setHorizontalScrollBarEnabled(false);
         mPills = new LinearLayout(c);
         mPills.setPadding(0, dp(12), 0, dp(4));
-        scroll.addView(mPills);
-        addView(scroll);
+        addView(mPills, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // Follow the controller's current day (swipes, Today button, pills)
         getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
@@ -153,8 +150,8 @@ public class DayHeaderView extends LinearLayout {
             num.setPadding(0, dp(4), 0, 0);
             pill.addView(name);
             pill.addView(num);
-            final LayoutParams lp = new LayoutParams(dp(48), dp(64));
-            lp.setMargins(0, 0, dp(8), 0);
+            final LayoutParams lp = new LayoutParams(0, dp(64), 1f);
+            lp.setMargins(dp(3), 0, dp(3), 0);
             pill.setContentDescription(DateFormat.format("EEEE d MMMM", day));
             pill.setOnClickListener(v -> {
                 if (mListener != null) mListener.onDayPicked(day.getTimeInMillis());
