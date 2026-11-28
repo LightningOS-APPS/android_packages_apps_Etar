@@ -434,6 +434,20 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
             }
         }
     };
+    private void applyExpressiveHeadline(int color) {
+        if (mHeadlines == null) return;
+        final android.content.Context c = mHeadlines.getContext();
+        final int bg = com.google.android.material.color.MaterialColors.getColor(c,
+                android.R.attr.colorBackground, 0xFF111318);
+        final boolean dark = androidx.core.graphics.ColorUtils.calculateLuminance(bg) < 0.5;
+        final int tone = dark
+                ? androidx.core.graphics.ColorUtils.blendARGB(color | 0xFF000000, bg, 0.42f) : color;
+        final android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setColor(tone);
+        d.setCornerRadius(28 * c.getResources().getDisplayMetrics().density);
+        mHeadlines.setBackground(d);
+    }
+
     private EventColorPickerDialog mColorPickerDialog;
     private SparseArray<String> mDisplayColorKeyMap = new SparseArray<String>();
     private int[] mColors;
@@ -1568,7 +1582,7 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
         String description = mEventCursor.getString(EVENT_INDEX_DESCRIPTION);
         String rRule = mEventCursor.getString(EVENT_INDEX_RRULE);
 
-        mHeadlines.setBackgroundColor(mCurrentColor);
+        applyExpressiveHeadline(mCurrentColor);
 
         // What
         if (eventName != null) {
@@ -2399,7 +2413,7 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
     public void onColorSelected(int color) {
         mCurrentColor = color;
         mCurrentColorKey = mDisplayColorKeyMap.get(color);
-        mHeadlines.setBackgroundColor(color);
+        applyExpressiveHeadline(color);
 
         updateAdaptiveTextAndIconColors();
 

@@ -75,9 +75,11 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingLeft="16dip"
-                android:paddingRight="16dip"
-                android:layout_marginTop="8dip"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="12dp"
+                android:padding="16dp"
+                android:background="@drawable/event_card_bg"
                 android:orientation="vertical">
                 <!-- Calendar Owner -->
                 <LinearLayout
@@ -278,46 +280,39 @@
                 android:visibility="gone" />
 
             <!-- REMINDERS -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:gravity="center_vertical"
-                android:paddingLeft="8dip"
-                android:paddingRight="8dip"
-                android:layout_marginLeft="8dip"
-                android:layout_marginRight="8dip"
-                android:layout_marginTop="4dip"
-                android:layout_marginBottom="0dip"
-                android:textAppearance="?android:attr/textAppearanceMedium"
-                style="?android:attr/listSeparatorTextViewStyle"
-                android:text="@string/event_info_reminders_label" />
             <LinearLayout
-                android:id="@+id/reminder_items_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="4dip"
-                android:layout_marginStart="12dp"
-                android:layout_marginEnd="12dp"
-                android:orientation="vertical" />
-            <Button
-                android:id="@+id/reminder_add"
-                android:text="@string/reminders_label"
-                android:layout_height="wrap_content"
-                android:layout_width="match_parent"
-                android:layout_marginLeft="12dp"
-                android:layout_marginRight="12dp"
-                android:layout_gravity="center_vertical"
-                android:gravity="top"
-                android:paddingBottom="12dp"
-                android:layout_marginTop="0dip"
-                android:layout_marginBottom="0dip"
-                android:textAllCaps="false"
-                android:textSize="18sp"
-                android:minHeight="20dip"
-                android:background="?android:attr/selectableItemBackground"
-                android:contentDescription="@string/accessibility_add_reminder"
-                style="@style/TextAppearance.EditEvent_LabelSmall" />
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="32dp"
+                android:padding="16dp"
+                android:background="@drawable/event_card_bg"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface"
+                    android:text="@string/event_info_reminders_label" />
+                <LinearLayout
+                    android:id="@+id/reminder_items_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical" />
+                <Button
+                    android:id="@+id/reminder_add"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:text="@string/reminders_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textAllCaps="false"
+                    android:contentDescription="@string/accessibility_add_reminder" />
+            </LinearLayout>
         </LinearLayout>
         </ScrollView>
     </RelativeLayout>
