@@ -745,6 +745,14 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         }
 
         mEventTextPaint.setTextSize(EVENT_TEXT_FONT_SIZE);
+        try {
+            final android.graphics.Typeface gs =
+                    androidx.core.content.res.ResourcesCompat.getFont(context, R.font.google_sans);
+            if (gs != null) {
+                mEventTextPaint.setTypeface(android.graphics.Typeface.create(gs, android.graphics.Typeface.BOLD));
+                mPaint.setTypeface(gs);
+            }
+        } catch (Exception ignored) { }
         mEventTextPaint.setTextAlign(Paint.Align.LEFT);
         mEventTextPaint.setAntiAlias(true);
 

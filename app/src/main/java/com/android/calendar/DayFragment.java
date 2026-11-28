@@ -108,6 +108,22 @@ public class DayFragment extends Fragment implements CalendarController.EventHan
         mViewSwitcher.getCurrentView().requestFocus();
         ((DayView) mViewSwitcher.getCurrentView()).updateTitle();
 
+        if (mNumDays == 1) {
+            final android.widget.LinearLayout wrap = new android.widget.LinearLayout(getActivity());
+            wrap.setOrientation(android.widget.LinearLayout.VERTICAL);
+            final DayHeaderView header = new DayHeaderView(getActivity(), millis -> {
+                try { CalendarController.getInstance(getActivity()).setTime(millis); } catch (Throwable ignored) { }
+                final Time t = new Time();
+                t.set(millis);
+                goTo(t, true, false);
+            });
+            wrap.addView(header, new android.widget.LinearLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+            wrap.addView(v, new android.widget.LinearLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+            return wrap;
+        }
         return v;
     }
 
