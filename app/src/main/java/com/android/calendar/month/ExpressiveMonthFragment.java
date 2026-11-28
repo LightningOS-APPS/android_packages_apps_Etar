@@ -137,6 +137,7 @@ public class ExpressiveMonthFragment extends Fragment implements CalendarControl
         final View gap = new View(c);
         header.addView(gap, new LinearLayout.LayoutParams(dp(8), 1));
         header.addView(arrow("›", 1));
+        header.setVisibility(View.GONE);
         root.addView(header);
 
         // Weekday initials
@@ -153,7 +154,37 @@ public class ExpressiveMonthFragment extends Fragment implements CalendarControl
         }
         root.addView(names);
 
-        mGrid = new LinearLayout(c);
+        mGrid = new LinearLayout(c) {
+            private int flingDir = 0;
+            private final android.view.GestureDetector gd = new android.view.GestureDetector(c,
+                    new android.view.GestureDetector.SimpleOnGestureListener() {
+                        @Override
+                        public boolean onDown(android.view.MotionEvent e) { flingDir = 0; return false; }
+                        @Override
+                        public boolean onFling(android.view.MotionEvent a, android.view.MotionEvent b, float vx, float vy) {
+                            if (Math.abs(vx) > Math.abs(vy) * 1.3f && Math.abs(vx) > 600 * mD) {
+                                flingDir = vx < 0 ? 1 : -1;
+                                return true;
+                            }
+                            return false;
+                        }
+                    });
+            @Override
+            public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
+                gd.onTouchEvent(ev);
+                if (flingDir != 0 && ev.getActionMasked() == android.view.MotionEvent.ACTION_UP) {
+                    final android.view.MotionEvent cancel = android.view.MotionEvent.obtain(ev);
+                    cancel.setAction(android.view.MotionEvent.ACTION_CANCEL);
+                    super.dispatchTouchEvent(cancel);
+                    cancel.recycle();
+                    final int dir = flingDir;
+                    flingDir = 0;
+                    changeMonth(dir);
+                    return true;
+                }
+                return super.dispatchTouchEvent(ev);
+            }
+        };
         mGrid.setOrientation(LinearLayout.VERTICAL);
         root.addView(mGrid);
 
@@ -253,7 +284,11 @@ public class ExpressiveMonthFragment extends Fragment implements CalendarControl
         final int month = mMonth.get(Calendar.MONTH);
         final int today = julian(Calendar.getInstance());
         final int selected = julian(mSelected);
-        for (int r = 0; r < 6; r++) {
+        final Calendar first = (Calendar) mMonth.clone();
+        first.set(Calendar.DAY_OF_MONTH, 1);
+        final int lead = (first.get(Calendar.DAY_OF_WEEK) - firstDayOfWeek() + 7) % 7;
+        final int rows = (lead + first.getActualMaximum(Calendar.DAY_OF_MONTH) + 6) / 7;
+        for (int r = 0; r < rows; r++) {
             final LinearLayout row = new LinearLayout(requireContext());
             final LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(48));
@@ -402,4 +437,16 @@ public class ExpressiveMonthFragment extends Fragment implements CalendarControl
     }
 
     public void eventsChanged() { load(); }
+    private void changeMonth(int delta) {
+        mMonth.add(Calendar.MONTH, delta);
+        mSelected.setTimeInMillis(mMonth.getTimeInMillis());
+        mSelected.set(Calendar.DAY_OF_MONTH, 1);
+        if (mGrid != null) {
+            mGrid.setTranslationX(delta * dp(48));
+            mGrid.setAlpha(0f);
+            mGrid.animate().translationX(0).alpha(1f).setDuration(220)
+                    .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+        }
+        load();
+    }
 }
