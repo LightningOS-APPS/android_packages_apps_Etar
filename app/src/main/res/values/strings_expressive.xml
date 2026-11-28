@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="expressive_today">Today</string>
+    <string name="expressive_new_event">Event</string>
+    <string name="expressive_all_done_today">All done for today</string>
+    <string name="expressive_no_events">No events</string>
+    <string name="expressive_nothing_planned">Nothing planned</string>
+    <string name="expressive_no_title">(No title)</string>
+    <string name="expressive_all_day">All day</string>
+    <string name="expressive_previous_month">Previous month</string>
+    <string name="expressive_next_month">Next month</string>
+    <plurals name="expressive_events_count">
+        <item quantity="one">%d event</item>
+        <item quantity="other">%d events</item>
+    </plurals>
+    <plurals name="expressive_events_left">
+        <item quantity="one">%d event left</item>
+        <item quantity="other">%d events left</item>
+    </plurals>
+</resources>

@@ -49,7 +49,7 @@
             app:borderWidth="0dp"
             app:layout_anchorGravity="bottom|right|end"
             app:iconTint="?attr/colorOnPrimaryContainer" 
-        android:text="Event"
+        android:text="@string/expressive_new_event"
         android:textColor="?attr/colorOnPrimaryContainer"
         android:textAllCaps="false" />
 

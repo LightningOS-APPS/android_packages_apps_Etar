@@ -1,5 +1,8 @@
 package com.android.calendar;
 
+import ws.xsoh.etar.R;
+
+
 import android.content.ContentUris;
 import android.content.Context;
 import android.database.Cursor;
@@ -122,7 +125,7 @@ public class DayHeaderView extends LinearLayout {
         final int today = julian(Calendar.getInstance());
         final int jd = julian(sel);
         mBadgeNum.setText(String.valueOf(sel.get(Calendar.DAY_OF_MONTH)));
-        mTitle.setText(jd == today ? "Today" : DateFormat.format("EEEE", sel));
+        mTitle.setText(jd == today ? getContext().getString(R.string.expressive_today) : DateFormat.format("EEEE", sel));
         mSubtitle.setText(DateFormat.format("EEEE d MMMM yyyy", sel));
         loadCount(sel, jd == today);
 
@@ -188,8 +191,11 @@ public class DayHeaderView extends LinearLayout {
                 }
             } catch (Exception ignored) { }
             final int count = n, all = total;
-            mMain.post(() -> mSubtitle.setText(base + " · " + (count == 0 ? (isToday && all > 0 ? "All done for today" : "No events")
-                    : count + (count == 1 ? " event" : " events") + (isToday ? " left" : ""))));
+            final android.content.res.Resources res = app.getResources();
+            final String tail = count == 0
+                    ? res.getString(isToday && all > 0 ? R.string.expressive_all_done_today : R.string.expressive_no_events)
+                    : res.getQuantityString(isToday ? R.plurals.expressive_events_left : R.plurals.expressive_events_count, count, count);
+            mMain.post(() -> mSubtitle.setText(base + " · " + tail));
         }).start();
     }
 

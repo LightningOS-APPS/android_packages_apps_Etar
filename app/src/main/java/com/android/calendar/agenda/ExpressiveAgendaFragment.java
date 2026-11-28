@@ -1,5 +1,8 @@
 package com.android.calendar.agenda;
 
+import ws.xsoh.etar.R;
+
+
 import android.app.Activity;
 import android.content.ContentUris;
 import android.content.Context;
@@ -278,11 +281,11 @@ public class ExpressiveAgendaFragment extends Fragment implements CalendarContro
 
         final LinearLayout texts = new LinearLayout(c);
         texts.setOrientation(LinearLayout.VERTICAL);
-        final String title = it == null ? "Nothing planned"
-                : (TextUtils.isEmpty(it.title) ? "(No title)" : it.title);
+        final String title = it == null ? getString(R.string.expressive_nothing_planned)
+                : (TextUtils.isEmpty(it.title) ? getString(R.string.expressive_no_title) : it.title);
         texts.addView(text(title, 16, it == null ? cMuted : cOnSurface, it != null));
         if (it != null) {
-            String sub = it.allDay ? "All day"
+            String sub = it.allDay ? getString(R.string.expressive_all_day)
                     : tf.format(new java.util.Date(it.begin)) + " – " + tf.format(new java.util.Date(it.end));
             if (!TextUtils.isEmpty(it.loc)) sub += " · " + it.loc;
             final TextView st = text(sub, 13, cMuted, false);

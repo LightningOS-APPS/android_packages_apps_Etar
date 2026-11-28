@@ -893,7 +893,7 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
             final float dd = getResources().getDisplayMetrics().density;
             final com.google.android.material.button.MaterialButton chip =
                     new com.google.android.material.button.MaterialButton(this);
-            chip.setText("Today");
+            chip.setText(R.string.expressive_today);
             chip.setAllCaps(false);
             chip.setMinWidth(0);
             chip.setMinimumWidth(0);

@@ -1,5 +1,7 @@
 package com.android.calendar.month;
 
+import ws.xsoh.etar.R;
+
 import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.Context;
@@ -206,7 +208,7 @@ public class ExpressiveMonthFragment extends Fragment implements CalendarControl
         b.setPadding(0, 0, 0, dp(3));
         b.setBackground(round(cCell, 22));
         b.setLayoutParams(new LinearLayout.LayoutParams(dp(44), dp(44)));
-        b.setContentDescription(delta < 0 ? "Previous month" : "Next month");
+        b.setContentDescription(delta < 0 ? getString(R.string.expressive_previous_month) : getString(R.string.expressive_next_month));
         b.setOnClickListener(v -> {
             mMonth.add(Calendar.MONTH, delta);
             mSelected.setTimeInMillis(mMonth.getTimeInMillis());
@@ -356,7 +358,7 @@ public class ExpressiveMonthFragment extends Fragment implements CalendarControl
         mAgenda.removeAllViews();
         final List<Ev> evs = mByDay.get(sel);
         if (evs == null || evs.isEmpty()) {
-            final TextView none = text("No events", 15, cMuted, false);
+            final TextView none = text(getString(R.string.expressive_no_events), 15, cMuted, false);
             none.setPadding(dp(4), dp(8), 0, 0);
             mAgenda.addView(none);
             return;
@@ -373,7 +375,7 @@ public class ExpressiveMonthFragment extends Fragment implements CalendarControl
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             cp.bottomMargin = dp(8);
 
-            final TextView time = text(e.allDay ? "All day"
+            final TextView time = text(e.allDay ? getString(R.string.expressive_all_day)
                     : DateFormat.format(h24 ? "HH:mm" : "h:mm a", e.begin).toString(), 12, cOnSurface, false);
             card.addView(time, new LinearLayout.LayoutParams(dp(56), ViewGroup.LayoutParams.WRAP_CONTENT));
 
