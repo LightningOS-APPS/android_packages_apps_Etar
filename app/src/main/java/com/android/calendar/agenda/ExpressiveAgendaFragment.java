@@ -226,6 +226,7 @@ public class ExpressiveAgendaFragment extends Fragment implements CalendarContro
                         ViewGroup.LayoutParams.WRAP_CONTENT);
             }
             nlp.topMargin = dp(4);
+            dow.setGravity(Gravity.CENTER);
             dc.addView(dow);
             dc.addView(num, nlp);
             row.addView(dc, new LinearLayout.LayoutParams(dp(56), ViewGroup.LayoutParams.WRAP_CONTENT));
