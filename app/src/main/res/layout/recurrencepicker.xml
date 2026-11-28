@@ -51,6 +51,10 @@
                     android:paddingBottom="4dip">
 
                     <Spinner
+            android:background="@drawable/expressive_spinner_bg"
+            android:minHeight="48dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="48dp"
                         android:id="@+id/freqSpinner"
                         style="@style/TextAppearance.RecurrencePickerStyle"
                         android:layout_weight="1"
@@ -96,6 +100,9 @@
                             android:layout_height="wrap_content" />
 
                         <EditText
+            android:background="@drawable/expressive_chip_bg"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp"
                             android:id="@+id/interval"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"

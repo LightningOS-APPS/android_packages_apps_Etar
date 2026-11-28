@@ -465,6 +465,17 @@ public class RecurrencePickerDialog extends DialogFragment implements OnItemSele
 
         mResources = getResources();
         mView = inflater.inflate(R.layout.recurrencepicker, container, true);
+        // EXPRESSIVE_DIALOG: rounded 28dp window
+        if (getDialog() != null && getDialog().getWindow() != null) {
+            final float dd = getResources().getDisplayMetrics().density;
+            final android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setColor(com.google.android.material.color.MaterialColors.getColor(mView,
+                    com.google.android.material.R.attr.colorSurfaceContainerHigh));
+            bg.setCornerRadius(28 * dd);
+            getDialog().getWindow().setBackgroundDrawable(new android.graphics.drawable.InsetDrawable(bg,
+                    Math.round(16 * dd), Math.round(24 * dd), Math.round(16 * dd), Math.round(24 * dd)));
+            mView.setBackground(null);
+        }
 
         final Activity activity = getActivity();
         final Configuration config = activity.getResources().getConfiguration();

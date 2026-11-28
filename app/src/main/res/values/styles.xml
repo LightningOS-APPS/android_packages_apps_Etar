@@ -215,12 +215,12 @@
         <item name="android:layout_marginLeft">8dip</item>
         <item name="android:layout_marginRight">8dip</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:textColor">@color/recurrence_bubble_text_color</item>
+        <item name="android:textColor">@color/recurrence_day_text</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:singleLine">true</item>
-        <item name="android:background">@drawable/recurrence_bubble_fill</item>
+        <item name="android:background">@drawable/recurrence_day_bg</item>
         <item name="android:paddingLeft">4dp</item>
         <item name="android:paddingRight">4dp</item>
         <item name="android:paddingTop">4dp</item>
