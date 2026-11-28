@@ -349,6 +349,15 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         // setContentView must be called before configureActionBar
         binding = AllInOneMaterialBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        final com.google.android.material.bottomnavigation.BottomNavigationView bottomNav =
+                findViewById(R.id.bottom_nav);
+        if (bottomNav != null) {
+            bottomNav.setOnItemSelectedListener(item -> {
+                onNavigationItemSelected(item);
+                return true;
+            });
+            bottomNav.setOnItemReselectedListener(item -> { });
+        }
 
 
         mDrawerLayout = binding.drawerLayout;
@@ -1053,6 +1062,7 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         switch (viewType) {
             case ViewType.AGENDA:
                 mNavigationView.getMenu().findItem(R.id.agenda_menu_item).setChecked(true);
+                syncBottomNav(R.id.agenda_menu_item);
                 frag = new AgendaFragment(timeMillis, false);
                 if (mIsTabletConfig) {
                     mToolbar.setTitle(R.string.agenda_view);
@@ -1060,6 +1070,7 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
                 break;
             case ViewType.DAY:
                 mNavigationView.getMenu().findItem(R.id.day_menu_item).setChecked(true);
+                syncBottomNav(R.id.day_menu_item);
                 frag = new DayFragment(timeMillis, 1);
                 if (mIsTabletConfig) {
                     mToolbar.setTitle(R.string.day_view);
@@ -1067,6 +1078,7 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
                 break;
             case ViewType.MONTH:
                 mNavigationView.getMenu().findItem(R.id.month_menu_item).setChecked(true);
+                syncBottomNav(R.id.month_menu_item);
                 frag = new com.android.calendar.month.ExpressiveMonthFragment(timeMillis);
                 if (mShowAgendaWithMonth) {
                     secFrag = new AgendaFragment(timeMillis, false);
@@ -1078,6 +1090,7 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
             case ViewType.WEEK:
             default:
                 mNavigationView.getMenu().findItem(R.id.week_menu_item).setChecked(true);
+                syncBottomNav(R.id.week_menu_item);
                 frag = new DayFragment(timeMillis, Utils.getDaysPerWeek(this));
                 if (mIsTabletConfig) {
                     mToolbar.setTitle(R.string.week_view);
@@ -1474,5 +1487,11 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         public QueryHandler(ContentResolver cr) {
             super(cr);
         }
+    }
+    private void syncBottomNav(int id) {
+        final com.google.android.material.bottomnavigation.BottomNavigationView bn = findViewById(R.id.bottom_nav);
+        if (bn == null) return;
+        final android.view.MenuItem m = bn.getMenu().findItem(id);
+        if (m != null) m.setChecked(true);
     }
 }
