@@ -81,8 +81,8 @@ public class CalendarToolbarHandler {
     private void updateTitle() {
         switch (mCurrentViewType) {
             case CalendarController.ViewType.DAY:
-                mToolbar.setSubtitle(buildDayOfWeek());
-                mToolbar.setTitle(buildFullDate());
+                mToolbar.setSubtitle(null);
+                mToolbar.setTitle("");
                 break;
             case CalendarController.ViewType.WEEK:
                 if (Utils.getShowWeekNumber(mContext)) {
