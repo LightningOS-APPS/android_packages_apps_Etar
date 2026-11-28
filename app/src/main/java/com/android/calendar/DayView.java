@@ -1355,7 +1355,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         Event.computePositions(mEvents, minimumDurationMillis, mDrawStaggered);
 
         // Compute the top of our reachable view
-        mMaxViewStartY = HOUR_GAP + 24 * (mCellHeight + HOUR_GAP) - mGridAreaHeight;
+        mMaxViewStartY = HOUR_GAP + 24 * (mCellHeight + HOUR_GAP) - mGridAreaHeight + Math.round(96 * getResources().getDisplayMetrics().density);
         if (mMaxViewStartY < mCellHeight + HOUR_GAP) {
             mMaxViewStartY = 0;
         }
@@ -2690,6 +2690,12 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         p.setAntiAlias(false);
         canvas.drawRect(r, p);
         drawLanes(canvas, p);
+        { // paint the extra scroll space below 24:00 with the page colour
+            final int end = HOUR_GAP + 24 * (mCellHeight + HOUR_GAP);
+            p.setColor(mBgColor);
+            p.setStyle(Paint.Style.FILL);
+            canvas.drawRect(-getWidth(), end, 2 * getWidth(), end + 2 * getHeight(), p);
+        }
 
         // Draw background for grid area
         if (mNumDays == 1 && todayIndex == 0) {
@@ -4302,7 +4308,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
 
         int gestureCenterInPixels = (int) detector.getFocusY() - DAY_HEADER_HEIGHT - mAlldayHeight;
         mViewStartY = (int) (mGestureCenterHour * (mCellHeight + DAY_GAP)) - gestureCenterInPixels;
-        mMaxViewStartY = HOUR_GAP + 24 * (mCellHeight + HOUR_GAP) - mGridAreaHeight;
+        mMaxViewStartY = HOUR_GAP + 24 * (mCellHeight + HOUR_GAP) - mGridAreaHeight + Math.round(96 * getResources().getDisplayMetrics().density);
         if (mMaxViewStartY < mCellHeight + HOUR_GAP) {
             mMaxViewStartY = 0;
         }
