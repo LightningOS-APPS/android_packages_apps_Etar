@@ -92,7 +92,7 @@ import com.android.calendar.calendarcommon2.Time;
 import com.google.android.material.datepicker.CalendarConstraints;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 
 import java.io.File;
@@ -185,7 +185,7 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         public void onAnimationStart(android.animation.Animator animation) {
         }
     };
-    private FloatingActionButton mFab;
+    private ExtendedFloatingActionButton mFab;
     private View mSecondaryPane;
     private String mTimeZone;
     private boolean mShowCalendarControls;
@@ -887,6 +887,34 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
             }
         }
 
+        // TODAY_CHIP
+        final MenuItem todayItem = menu.findItem(R.id.action_today);
+        if (todayItem != null) {
+            final float dd = getResources().getDisplayMetrics().density;
+            final com.google.android.material.button.MaterialButton chip =
+                    new com.google.android.material.button.MaterialButton(this);
+            chip.setText("Today");
+            chip.setAllCaps(false);
+            chip.setMinWidth(0);
+            chip.setMinimumWidth(0);
+            chip.setInsetTop(0);
+            chip.setInsetBottom(0);
+            chip.setPadding(Math.round(16 * dd), 0, Math.round(16 * dd), 0);
+            chip.setCornerRadius(Math.round(20 * dd));
+            chip.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    com.google.android.material.color.MaterialColors.getColor(this,
+                            com.google.android.material.R.attr.colorPrimaryContainer, 0xFF2A4678)));
+            chip.setTextColor(com.google.android.material.color.MaterialColors.getColor(this,
+                    com.google.android.material.R.attr.colorOnPrimaryContainer, 0xFFD8E2FF));
+            final android.widget.FrameLayout holder = new android.widget.FrameLayout(this);
+            final android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT, Math.round(40 * dd),
+                    android.view.Gravity.CENTER_VERTICAL);
+            lp.setMarginEnd(Math.round(4 * dd));
+            holder.addView(chip, lp);
+            todayItem.setActionView(holder);
+            chip.setOnClickListener(v -> onOptionsItemSelected(todayItem));
+        }
         return true;
     }
 

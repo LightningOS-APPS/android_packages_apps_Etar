@@ -173,7 +173,7 @@ public class DayHeaderView extends LinearLayout {
         final CharSequence base = DateFormat.format("MMMM yyyy", sel);
         final Context app = getContext().getApplicationContext();
         new Thread(() -> {
-            int n = 0;
+            int n = 0, total = 0;
             try {
                 final Uri.Builder b = CalendarContract.Instances.CONTENT_URI.buildUpon();
                 ContentUris.appendId(b, begin);
@@ -182,12 +182,13 @@ public class DayHeaderView extends LinearLayout {
                         new String[] {CalendarContract.Instances.END},
                         CalendarContract.Instances.VISIBLE + "=1", null, null)) {
                     while (c != null && c.moveToNext()) {
+                        total++;
                         if (!isToday || c.getLong(0) > now) n++;
                     }
                 }
             } catch (Exception ignored) { }
-            final int count = n;
-            mMain.post(() -> mSubtitle.setText(base + " · " + (count == 0 ? "No events"
+            final int count = n, all = total;
+            mMain.post(() -> mSubtitle.setText(base + " · " + (count == 0 ? (isToday && all > 0 ? "All done for today" : "No events")
                     : count + (count == 1 ? " event" : " events") + (isToday ? " left" : ""))));
         }).start();
     }
