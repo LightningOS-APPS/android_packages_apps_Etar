@@ -49,6 +49,7 @@ class SettingsActivity : AppCompatActivity(),
                     state: android.os.Bundle?
                 ) {
                     if (f is androidx.preference.PreferenceFragmentCompat) ExpressivePrefs.apply(f)
+                    if (f is GeneralPreferences) ExpressiveChangelog.addSettingsEntry(f)
                 }
             }, true)
         applyTheme()

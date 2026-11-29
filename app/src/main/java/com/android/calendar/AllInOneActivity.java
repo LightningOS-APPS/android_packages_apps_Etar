@@ -349,6 +349,7 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         // setContentView must be called before configureActionBar
         binding = AllInOneMaterialBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        com.android.calendar.settings.ExpressiveChangelog.maybeShow(this);
         final com.google.android.material.bottomnavigation.BottomNavigationView bottomNav =
                 findViewById(R.id.bottom_nav);
         if (bottomNav != null) {

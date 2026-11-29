@@ -17,4 +17,28 @@
         <item quantity="one">%d event left</item>
         <item quantity="other">%d events left</item>
     </plurals>
+    <string name="expressive_whats_new">What\'s new</string>
+    <string name="expressive_about">About</string>
+    <string name="expressive_changelog_subtitle">Material 3 Expressive redesign</string>
+    <string name="expressive_changelog_views">Views</string>
+    <string name="expressive_changelog_events">Events</string>
+    <string name="expressive_changelog_more">Everything else</string>
+    <string-array name="expressive_changelog_views_items">
+        <item>Month: rounded day cells with event dots and today\'s agenda underneath</item>
+        <item>Week: soft rounded lanes, today in a pill and tonal event colours</item>
+        <item>Day: scalloped date badge, events left today and tappable day pills</item>
+        <item>Agenda: month headings, a date column and tinted event cards</item>
+        <item>Floating pill navigation, a + Event button and a Today chip</item>
+    </string-array>
+    <string-array name="expressive_changelog_events_items">
+        <item>Event details: tinted headline card with detail and reminder cards</item>
+        <item>Edit event: big title, filled fields, date and time pills and a Done button</item>
+        <item>Reminder chips, rounded dropdowns and a tidier calendar picker</item>
+        <item>Repeat picker: rounded dialog with filled day circles</item>
+    </string-array>
+    <string-array name="expressive_changelog_more_items">
+        <item>Settings: rounded grouped cards and Material 3 switches</item>
+        <item>Widget: rounded surface, round add button and rounded event cards</item>
+        <item>Google Sans throughout, Monet colours, and light and dark mode</item>
+    </string-array>
 </resources>
