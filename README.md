@@ -5,6 +5,31 @@ Etar (from Arabic:  `إِيتَار`)  is an open source material designed calen
 
 ![Etar Calendar](metadata/animation.gif)
 
+![Etar Material 3 Expressive screens](metadata/screenshots.png)
+
+## LightningOS: Material 3 Expressive
+
+This fork restyles Etar with Material 3 Expressive and Monet colours, in light and dark mode.
+
+**Views**
+- **Month**: rounded day cells with event dots, plus today's agenda underneath.
+- **Week**: soft rounded day lanes, centred weekday labels with today in a pill, tonal event colours, and a now-line.
+- **Day**: a scalloped date badge, "N events left" / "All done for today", and tappable day pills.
+- **Agenda**: month headings, a date column with today circled, and tinted rounded event cards.
+- A floating pill navigation bar, a "+ Event" extended FAB, and a Today chip in the toolbar.
+
+**Events**
+- **Event details**: a tinted rounded headline card, detail and reminder cards, and reminder chips.
+- **Edit event**: a ✕ / Done bar and a large title field. Filled rounded fields, tonal date and time pills, rounded dropdowns and popups, and a tidier calendar picker.
+- **Repeat picker**: a rounded dialog, filled day circles, and a Done pill.
+
+**Everything else**
+- **Settings**: rounded grouped cards and Material 3 switches.
+- **Widget**: a rounded Monet surface, a round add button, rounded event cards, and a live picker preview.
+- A **What's new** screen that appears once after each update and stays available in General settings.
+- Google Sans throughout. All new labels are translatable (`strings_expressive.xml`).
+
+
 ## Why?
 Well, I wanted a simple, material designed and state of the art open source calendar that anyone can make better.
 
@@ -84,25 +109,3 @@ Licensed under the GPLv3: https://www.gnu.org/licenses/gpl-3.0.html
 Except where otherwise noted.
 
 Google Play and the Google Play logo are trademarks of Google Inc.
-
-## LightningOS: Material 3 Expressive
-
-This fork restyles Etar with Material 3 Expressive and Monet colours, in light and dark mode.
-
-**Views**
-- **Month**: rounded day cells with event dots, plus today's agenda underneath.
-- **Week**: soft rounded day lanes, centred weekday labels with today in a pill, tonal event colours, and a now-line.
-- **Day**: a scalloped date badge, "N events left" / "All done for today", and tappable day pills.
-- **Agenda**: month headings, a date column with today circled, and tinted rounded event cards.
-- A floating pill navigation bar, a "+ Event" extended FAB, and a Today chip in the toolbar.
-
-**Events**
-- **Event details**: a tinted rounded headline card, detail and reminder cards, and reminder chips.
-- **Edit event**: a ✕ / Done bar and a large title field. Filled rounded fields, tonal date and time pills, rounded dropdowns and popups, and a tidier calendar picker.
-- **Repeat picker**: a rounded dialog, filled day circles, and a Done pill.
-
-**Everything else**
-- **Settings**: rounded grouped cards and Material 3 switches.
-- **Widget**: a rounded Monet surface, a round add button, rounded event cards, and a live picker preview.
-- Google Sans throughout. All new labels are translatable (`strings_expressive.xml`).
-
