@@ -4,6 +4,7 @@
 
     <!-- Base application theme. -->
     <style name="BaseTheme" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+        <item name="switchPreferenceCompatStyle">@style/Etar.SwitchPreference</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="fontFamily">@font/google_sans</item>
         <item name="colorPrimary">@color/etar_primary</item>

@@ -40,6 +40,17 @@ class SettingsActivity : AppCompatActivity(),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        supportFragmentManager.registerFragmentLifecycleCallbacks(
+            object : androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks() {
+                override fun onFragmentViewCreated(
+                    fm: androidx.fragment.app.FragmentManager,
+                    f: androidx.fragment.app.Fragment,
+                    v: android.view.View,
+                    state: android.os.Bundle?
+                ) {
+                    if (f is androidx.preference.PreferenceFragmentCompat) ExpressivePrefs.apply(f)
+                }
+            }, true)
         applyTheme()
 
         val fragment = if (intent.hasExtra(EXTRA_SHOW_FRAGMENT)) {

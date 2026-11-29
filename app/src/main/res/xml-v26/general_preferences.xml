@@ -23,11 +23,11 @@
             app:entries="@array/pref_theme_entries"
             app:entryValues="@array/pref_theme_values"
             app:defaultValue="@string/pref_theme_default" />
-        <SwitchPreference
+        <SwitchPreferenceCompat
             app:key="pref_pure_black_night_mode"
             app:defaultValue="false"
             app:title="@string/preferences_pure_black_night_mode" />
-        <SwitchPreference
+        <SwitchPreferenceCompat
             app:key="pref_real_event_colors"
             app:defaultValue="false"
             app:title="@string/preferences_real_event_colors" />
@@ -41,16 +41,16 @@
             app:key="pref_view_details"
             app:title="@string/display_options"
             app:fragment="com.android.calendar.settings.ViewDetailsPreferences" />
-        <SwitchPreference
+        <SwitchPreferenceCompat
             app:key="preferences_hide_declined"
             app:defaultValue="false"
             app:title="@string/preferences_hide_declined_title" />
-        <SwitchPreference
+        <SwitchPreferenceCompat
             app:key="preferences_staggered_display"
             app:defaultValue="false"
             app:title="@string/preferences_staggered_display_title"
             app:summary="@string/preferences_staggered_display_summary" />
-        <SwitchPreference
+        <SwitchPreferenceCompat
             app:key="preferences_show_week_num"
             app:defaultValue="false"
             app:title="@string/preferences_show_week_num_title" />
@@ -95,12 +95,12 @@
             app:key="preferences_notification"
             app:title="@string/preferences_alerts_title" />
 
-        <SwitchPreference
+        <SwitchPreferenceCompat
             app:key="preferences_alerts_popup"
             app:defaultValue="false"
             app:title="@string/preferences_alerts_popup_title" />
 
-        <SwitchPreference
+        <SwitchPreferenceCompat
             app:key="preferences_custom_snooze_delay"
             app:defaultValue="false"
             app:title="@string/preferences_alerts_custom_snooze_delay_title"
@@ -142,7 +142,7 @@
             app:entryValues="@array/preferences_skip_reminders_values"
             app:dialogTitle="@string/preferences_reminders_responded_dialog" />
 
-        <SwitchPreference
+        <SwitchPreferenceCompat
             app:key="pref_do_not_check_battery_optimization"
             app:defaultValue="false"
             app:title="@string/preferences_do_not_check_battery_optimization"
