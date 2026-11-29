@@ -1755,8 +1755,8 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
             int nameColumn = cursor.getColumnIndexOrThrow(Calendars.CALENDAR_DISPLAY_NAME);
             int ownerColumn = cursor.getColumnIndexOrThrow(Calendars.OWNER_ACCOUNT);
             if (colorBar != null) {
-                colorBar.setBackgroundColor(Utils.getDisplayColorFromColor(context,
-                        cursor.getInt(colorColumn)));
+                { final android.graphics.drawable.GradientDrawable dot = new android.graphics.drawable.GradientDrawable(); dot.setShape(android.graphics.drawable.GradientDrawable.OVAL); dot.setColor(Utils.getDisplayColorFromColor(context,
+                        cursor.getInt(colorColumn))); colorBar.setBackground(dot); }
             }
 
             TextView name = (TextView) view.findViewById(R.id.calendar_name);
@@ -1769,6 +1769,15 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
                     accountName.setText(cursor.getString(ownerColumn));
                     accountName.setVisibility(TextView.VISIBLE);
                 }
+            }
+        
+            // EXPRESSIVE_CAL_ROW: closed box shows the name only; list hides a repeated account
+            final View expAcc = view.findViewById(R.id.account_name);
+            final View expName = view.findViewById(R.id.calendar_name);
+            if (expAcc instanceof TextView && expName instanceof TextView) {
+                final boolean dup = ((TextView) expAcc).getText().toString()
+                        .equals(((TextView) expName).getText().toString());
+                expAcc.setVisibility(view.findViewById(R.id.color) == null || dup ? View.GONE : View.VISIBLE);
             }
         }
     }
