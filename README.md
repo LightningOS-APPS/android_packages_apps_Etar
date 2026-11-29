@@ -1,7 +1,7 @@
 # Etar Calendar
 Etar (from Arabic:  `إِيتَار`)  is an open source material designed calendar made for everyone!
 
-[<img src="metadata/en_fdroid.png" height="60" alt="Get it on F-Droid">](https://f-droid.org/packages/ws.xsoh.etar/)[<img src="metadata/en_google_play.png" height="60" alt="Get it on Google Play">](https://play.google.com/store/apps/details?id=ws.xsoh.etar)
+> **Note:** this is the LightningOS fork of Etar with the Material 3 Expressive redesign. It isn't on Google Play or F-Droid, which carry the original [Etar](https://github.com/Etar-Group/Etar-Calendar). It ships with LightningOS, or you can build it yourself using the build instructions below.
 
 ![Etar Calendar](metadata/animation.gif)
 
