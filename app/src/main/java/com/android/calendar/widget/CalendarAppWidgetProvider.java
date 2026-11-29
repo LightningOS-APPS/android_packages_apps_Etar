@@ -218,11 +218,11 @@ public class CalendarAppWidgetProvider extends AppWidgetProvider {
 
             // Set widget header background based on chosen primary app color
             int headerColor = DynamicThemeKt.getColorId(DynamicThemeKt.getPrimaryColor(context));
-            views.setInt(R.id.header, "setBackgroundResource", headerColor);
+            views.setInt(R.id.header, "setBackgroundResource", android.R.color.transparent);
 
             // Set widget background color based on chosen app theme
             int backgroundColor = DynamicThemeKt.getWidgetBackgroundStyle(context);
-            views.setInt(R.id.widget_background, "setBackgroundResource", backgroundColor);
+            views.setInt(R.id.widget_background, "setBackgroundResource", R.drawable.widget_bg_expressive);
 
             // Attach to list of events
             views.setRemoteAdapter(R.id.events_list, updateIntent);
