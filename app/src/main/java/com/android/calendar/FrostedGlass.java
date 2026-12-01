@@ -35,8 +35,15 @@ public final class FrostedGlass {
     private static final String PREFS = "lightning_glass";
     private static final String KEY = "frosted_glass";
     private static final String TAG = "frosted_glass_backdrop";
-    /** How see-through panes are: 0 is invisible, 255 is solid. */
+    /** How see-through panes are (0 invisible, 255 solid): over the backdrop / over content. */
     private static final int PANE_ALPHA = 105;
+    private static final int PANE_ALPHA_NO_BACKDROP = 165;
+
+    /**
+     * Backgrounds already frosted. Tracked by drawable rather than by view, so a screen that
+     * swaps in a new background (a list rebinding, a mode change) gets frosted again.
+     */
+    private static final Set<Drawable> FROSTED = Collections.newSetFromMap(new WeakHashMap<>());
 
     private FrostedGlass() {
     }
@@ -89,25 +96,24 @@ public final class FrostedGlass {
         content.addView(backdrop, 0, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        final Set<View> done = Collections.newSetFromMap(new WeakHashMap<>());
         final ViewTreeObserver.OnGlobalLayoutListener frost =
-                () -> walk(content, content.getWidth(), content.getHeight(), done);
+                () -> walk(content, content.getWidth(), content.getHeight());
         content.getViewTreeObserver().addOnGlobalLayoutListener(frost);
-        content.post(() -> walk(content, content.getWidth(), content.getHeight(), done));
+        content.post(() -> walk(content, content.getWidth(), content.getHeight()));
     }
 
-    private static void walk(View view, int width, int height, Set<View> done) {
+    private static void walk(View view, int width, int height) {
         if (TAG.equals(view.getTag()) || width == 0) {
             return;
         }
-        if (!done.contains(view) && view.getWidth() > 0) {
-            done.add(view);
+        final Drawable background = view.getBackground();
+        if (background != null && view.getWidth() > 0 && !FROSTED.contains(background)) {
             frost(view, width, height);
         }
         if (view instanceof ViewGroup) {
             final ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) {
-                walk(group.getChildAt(i), width, height, done);
+                walk(group.getChildAt(i), width, height);
             }
         }
     }
@@ -126,7 +132,10 @@ public final class FrostedGlass {
         final boolean container = view instanceof ViewGroup
                 && view.getWidth() >= width * 0.9f
                 && (view.getHeight() >= height * 0.3f || background instanceof ColorDrawable);
-        background.mutate().setAlpha(container ? 0 : PANE_ALPHA);
+        final Drawable frosted = background.mutate();
+        frosted.setAlpha(container ? 0 : PANE_ALPHA);
+        FROSTED.add(frosted);
+        FROSTED.add(background);
         view.invalidate();
     }
 
