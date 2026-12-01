@@ -349,7 +349,6 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         // setContentView must be called before configureActionBar
         binding = AllInOneMaterialBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        FrostedGlass.applyIfOn(this); // LightningOS
         com.android.calendar.settings.ExpressiveChangelog.maybeShow(this);
         final com.google.android.material.bottomnavigation.BottomNavigationView bottomNav =
                 findViewById(R.id.bottom_nav);
@@ -594,10 +593,6 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
     @Override
     protected void onResume() {
         super.onResume();
-        // LightningOS: pick up the frosted glass switch after coming back from Settings
-        if (FrostedGlass.recreateIfChanged(this)) {
-            return;
-        }
 
         // Check if the upgrade code has ever been run. If not, force a sync just this one time.
         Utils.trySyncAndDisableUpgradeReceiver(this);

@@ -65,7 +65,6 @@ class SettingsActivity : AppCompatActivity(),
 
         val binding: SimpleFrameLayoutMaterialBinding = SimpleFrameLayoutMaterialBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        com.android.calendar.FrostedGlass.applyIfOn(this) // LightningOS
         setSupportActionBar(binding.include.toolbar)
 
         if (savedInstanceState == null) {

@@ -75,7 +75,6 @@ public class EditEventActivity extends AbstractCalendarActivity {
 
         SimpleFrameLayoutMaterialBinding binding = SimpleFrameLayoutMaterialBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        com.android.calendar.FrostedGlass.applyIfOn(this); // LightningOS
         setSupportActionBar(binding.include.toolbar);
 
         mEditFragment = (EditEventFragment) getSupportFragmentManager().findFragmentById(R.id.body_frame);

@@ -41,6 +41,4 @@
         <item>Widget: rounded surface, round add button and rounded event cards</item>
         <item>Google Sans throughout, Monet colours, and light and dark mode</item>
     </string-array>
-    <string name="frosted_glass">Frosted glass</string>
-    <string name="frosted_glass_summary">Translucent, frosted cards and screens</string>
 </resources>
