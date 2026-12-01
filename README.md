@@ -109,3 +109,6 @@ Licensed under the GPLv3: https://www.gnu.org/licenses/gpl-3.0.html
 Except where otherwise noted.
 
 Google Play and the Google Play logo are trademarks of Google Inc.
+
+**Frosted glass** (Settings → General → Frosted glass)
+- A blurred, slowly drifting backdrop in your wallpaper colours behind translucent, frosted cards and screens. Remembered

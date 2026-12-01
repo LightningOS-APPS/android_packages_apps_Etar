@@ -147,6 +147,8 @@ public class EventInfoActivity extends AppCompatActivity {
 
         setContentView(R.layout.simple_frame_layout);
 
+        com.android.calendar.FrostedGlass.applyIfOn(this); // LightningOS
+
         // Get the fragment if exists
         mInfoFragment = (EventInfoFragment)
                 getSupportFragmentManager().findFragmentById(R.id.main_frame);

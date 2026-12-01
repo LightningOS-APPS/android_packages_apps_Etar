@@ -99,6 +99,16 @@ class GeneralPreferences : PreferenceFragmentCompat(),
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         preferenceManager.sharedPreferencesName = SHARED_PREFS_NAME
         setPreferencesFromResource(R.xml.general_preferences, rootKey)
+
+        // LightningOS: frosted glass
+        findPreference<androidx.preference.SwitchPreferenceCompat>("lightning_frosted_glass")?.apply {
+            isChecked = com.android.calendar.FrostedGlass.isOn(requireContext())
+            setOnPreferenceChangeListener { _, value ->
+                com.android.calendar.FrostedGlass.save(requireContext(), value as Boolean)
+                activity?.recreate()
+                true
+            }
+        }
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
